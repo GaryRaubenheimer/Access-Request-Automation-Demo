@@ -1,0 +1,30 @@
+case_id,category,tier,business_reason,expected_impact,expected_urgency,expected_priority,expected_owner,expected_team,notes
+TC-01,matrix,core,Critical outage: production line cannot record shifts,1,1,P1,Service Desk,IT Operations,impact 1 via critical/outage; urgency 1 via critical
+TC-02,matrix,extended,"Service down, need it fixed today",1,2,P1,Service Desk,IT Operations,impact 1 via down; urgency 2 via today
+TC-03,matrix,extended,"Production down, resolve this week",1,3,P2,Service Desk,IT Operations,impact 1 via 'production down'; urgency 3 via 'this week'
+TC-04,matrix,extended,"Service unavailable, no rush",1,4,P2,Service Desk,IT Operations,impact 1 via 'service unavailable'; urgency 4 via 'no rush'
+TC-05,matrix,extended,"Intermittent failure, urgent",2,1,P1,Service Desk,IT Operations,impact 2 via intermittent; urgency 1 via urgent
+TC-06,matrix,extended,"Degraded performance, fix within hours",2,2,P2,Service Desk,IT Operations,impact 2 via degraded; urgency 2 via hours
+TC-07,matrix,extended,"Slow dashboard, few days is fine",2,3,P2,Service Desk,IT Operations,impact 2 via slow; urgency 3 via 'few days'
+TC-08,matrix,extended,"Partial access loss, when possible",2,4,P3,Identity & Access,IT Operations,impact 2 via partial; urgency 4 via 'when possible'
+TC-09,matrix,extended,"Cosmetic issue, fix now",3,1,P2,Service Desk,IT Operations,impact 3 via cosmetic; urgency 1 via now
+TC-10,matrix,extended,"Minor glitch, today please",3,2,P2,Service Desk,IT Operations,impact 3 via minor; urgency 2 via today
+TC-11,matrix,extended,"Annoying workaround, this week",3,3,P3,Service Desk,IT Operations,impact 3 via annoying/workaround; urgency 3 via 'this week'
+TC-12,matrix,extended,Minor cosmetic issue on the dashboard,3,4,P3,Service Desk,IT Operations,impact 3 via minor/cosmetic; urgency 4 default
+TC-13,matrix,extended,"New starter access, urgent",4,1,P3,Identity & Access,IT Operations,impact 4 via new/access; urgency 1 via urgent
+TC-14,matrix,extended,"Provision licence, need it today",4,2,P3,Identity & Access,IT Operations,impact 4 via provision/licence; urgency 2 via today
+TC-15,matrix,extended,"Onboard new starter, by Friday",4,3,P4,Service Desk,IT Operations,impact 4 via onboard/new; urgency 3 via 'by friday'
+TC-16,matrix,core,Please grant access,4,4,P4,Identity & Access,IT Operations,impact 4 via access; urgency 4 default
+TC-17,routing,core,Need access to video recording tool,4,4,P4,AI Video Team,Digital Services,video rule -> AI Video Team
+TC-18,routing,core,Audit finding: orphaned access risk,4,4,P4,Security,Risk & Compliance,security/audit rule beats identity 'access' -> Security
+TC-19,routing,core,Budget approval for new licences before quarter close,4,4,P4,Finance,Business Services,budget rule beats licence -> Finance
+TC-20,routing,extended,Licence issue with Entra ID group,4,4,P4,Identity & Access,IT Operations,licence/entra/group -> Identity & Access
+TC-21,routing,core,Please help me with something,4,4,P4,Service Desk,IT Operations,no keyword -> Service Desk default
+TC-22,routing,extended,ViDeO licence problem,4,4,P4,AI Video Team,Digital Services,case-insensitive + first match wins -> AI Video Team
+TC-23,boundary,core,Headcount loading is slow,2,4,P3,Service Desk,IT Operations,contains 'ad' but not word 'ad' -> Python Service Desk
+TC-24,boundary,core,New licences needed,4,4,P4,Service Desk,IT Operations,\blicence\b does not match 'licences' -> Python Service Desk
+TC-25,ordering,core,Minor outage on the service,1,4,P2,Service Desk,IT Operations,"impact 1 (outage) wins before minor -> P2, not P3"
+TC-26,ordering,core,Need this soon,4,2,P3,Service Desk,IT Operations,'soon' is listed under urgency 2 and 4; Python scans 1->4 -> 2
+TC-27,case,core,URGENT: SERVICE IS DOWN,1,1,P1,Service Desk,IT Operations,uppercase must triage the same as lowercase -> P1
+TC-28,empty,core,,4,4,P4,Service Desk,IT Operations,blank reason -> impact 4 / urgency 4 / Service Desk
+TC-29,quirk,core,Quick access request,3,4,P3,Identity & Access,IT Operations,'ui' matches inside 'quick' -> impact 3; documented Python quirk

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Access Request Demo Cases
+Comment=Generate 3 Power Automate demo cases
+Exec=/home/gary/Desktop/Demo/run_demo_cases.sh
+Path=/home/gary/Desktop/Demo
+Icon=utilities-terminal
+Terminal=true
+Categories=Development;
+StartupNotify=false

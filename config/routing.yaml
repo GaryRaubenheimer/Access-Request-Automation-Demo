@@ -1,0 +1,18 @@
+# Keyword → owner/team. First matching rule wins.
+# Keywords are matched on word boundaries so "licence" does not swallow "licences".
+routing_rules:
+  - keywords: ["video", "recording", "caption", "stream"]
+    owner: "AI Video Team"
+    team: "Digital Services"
+  - keywords: ["security", "audit", "compliance", "risk"]
+    owner: "Security"
+    team: "Risk & Compliance"
+  - keywords: ["billing", "cost", "budget", "invoice"]
+    owner: "Finance"
+    team: "Business Services"
+  - keywords: ["licence", "license", "entra", "ad", "azure", "group", "access"]
+    owner: "Identity & Access"
+    team: "IT Operations"
+default:
+  owner: "Service Desk"
+  team: "IT Operations"

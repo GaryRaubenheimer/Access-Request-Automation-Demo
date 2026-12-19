@@ -1,0 +1,11 @@
+# SLA targets from docs/kpi-definitions.md
+# Business hours (Mon-Fri 08:00-17:00 Africa/Johannesburg) are in app/sla.py.
+# P1 is urgent (2h). P2-P4 use standard (8h).
+targets_hours:
+  standard: 8
+  urgent: 2
+priority_class:
+  P1: urgent
+  P2: standard
+  P3: standard
+  P4: standard

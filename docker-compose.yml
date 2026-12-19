@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - demo-data:/data
+    environment:
+      - DB_PATH=/data/demo.db
+      - TZ=Africa/Johannesburg
+    restart: unless-stopped
+
+volumes:
+  demo-data:

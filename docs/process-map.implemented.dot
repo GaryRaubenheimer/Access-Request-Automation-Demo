@@ -1,0 +1,82 @@
+digraph implemented_process {
+  graph [
+    rankdir=TB,
+    bgcolor="#ffffff",
+    fontname="Helvetica",
+    fontsize=13,
+    pad="0.3",
+    nodesep="0.3",
+    ranksep="0.32",
+    compound=true
+  ];
+  node [
+    shape=box,
+    style="rounded,filled",
+    fontname="Helvetica",
+    fontsize=11,
+    fontcolor="#0f172a",
+    color="#94a3b8",
+    fillcolor="#ffffff",
+    penwidth=1.2,
+    margin="0.16,0.07"
+  ];
+  edge [
+    color="#475569",
+    fontname="Helvetica",
+    fontsize=9,
+    fontcolor="#334155",
+    arrowsize=0.7,
+    penwidth=1.1
+  ];
+
+  subgraph cluster_approval {
+    label="1 · Approval flow (manual trigger)";
+    labeljust=l;
+    fontsize=12;
+    fontcolor="#1e293b";
+    style="rounded,dashed";
+    color="#cbd5e1";
+    margin=14;
+
+    trigger [label="Manually trigger a flow", fillcolor="#ede9fe", color="#8b5cf6"];
+    infer [label="Infer impact & urgency", fillcolor="#dbeafe", color="#60a5fa"];
+    triage [label="Triage · 4×4 priority matrix", fillcolor="#dbeafe", color="#60a5fa"];
+    route [label="Route owner & team", fillcolor="#dbeafe", color="#60a5fa"];
+    add_req [label="Add row to Requests (pending)", fillcolor="#dcfce7", color="#22c55e"];
+    approval [label="Start and wait for approval", fillcolor="#fef3c7", color="#f59e0b"];
+    condition [label="Approved?", shape=diamond, fillcolor="#fef3c7", color="#f59e0b", width=1.1, height=0.75];
+
+    trigger -> infer -> triage -> route -> add_req -> approval -> condition;
+
+    send_approved [label="Send approval email", fillcolor="#dcfce7", color="#22c55e"];
+    add_active [label="Add row to ActiveAccess", fillcolor="#dcfce7", color="#22c55e"];
+    mark_granted [label="Update Requests (granted)", fillcolor="#dcfce7", color="#22c55e"];
+
+    send_rejected [label="Send rejection email", fillcolor="#fee2e2", color="#ef4444"];
+    mark_rejected [label="Update Requests (rejected)", fillcolor="#fee2e2", color="#ef4444"];
+
+    condition -> add_active [label="Approved", color="#16a34a"];
+    add_active -> send_approved -> mark_granted [color="#16a34a"];
+    condition -> send_rejected [label="Rejected", color="#dc2626"];
+    send_rejected -> mark_rejected [color="#dc2626"];
+  }
+
+  subgraph cluster_revocation {
+    label="2 · Daily revocation flow (06:00 SAST)";
+    labeljust=l;
+    fontsize=12;
+    fontcolor="#1e293b";
+    style="rounded,dashed";
+    color="#cbd5e1";
+    margin=14;
+
+    schedule [label="Daily recurrence · 06:00 SAST", fillcolor="#ffedd5", color="#f97316"];
+    get_due [label="Find ActiveAccess rows where revoke_by ≤ today", fillcolor="#ffedd5", color="#f97316"];
+    each_due [label="For each due row", fillcolor="#ffedd5", color="#f97316"];
+    delete_active [label="Delete ActiveAccess row", fillcolor="#fee2e2", color="#ef4444"];
+    mark_revoked [label="Update Requests (revoked, revoked_at)", fillcolor="#fee2e2", color="#ef4444"];
+    send_revoked [label="Send revocation email", fillcolor="#fee2e2", color="#ef4444"];
+
+    schedule -> get_due -> each_due -> delete_active -> mark_revoked -> send_revoked;
+  }
+}

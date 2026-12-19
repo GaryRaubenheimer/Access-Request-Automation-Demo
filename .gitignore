@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local data and secrets
+*.db
+.env
+
+# Office files
+*.xlsx
+*.pbix
+~$*.xlsx
+
+# OS
+.DS_Store
+
+# Local-only notes and video prep (not part of the public repo)
+TODO.md
+docs/interview-story.md
+docs/demo-video-plan.md
+docs/demo-script.md
