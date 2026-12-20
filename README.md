@@ -173,15 +173,75 @@ The Python FastAPI/SQLite service mirrors the triage, SLA and revocation rules
 so edge cases can be tested deterministically without a tenant. See
 [`docs/flow-python-mapping.md`](docs/flow-python-mapping.md).
 
-```bash
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+#### Manual install (Python 3.12+)
 
-.venv/bin/python -m pytest -q                      # 100 passed
-.venv/bin/python -m app.seed                       # 20 rows to data/seed_requests.csv
-uvicorn app.main:app --reload                      # or: docker compose up -d --build
-curl localhost:8000/health
-```
+1. Create and activate a virtual environment:
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate        # Windows: .venv\Scripts\activate
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Run the test suite:
+
+   ```bash
+   python -m pytest -q              # 100 passed
+   ```
+
+4. Regenerate the deterministic seed data (optional):
+
+   ```bash
+   python -m app.seed               # 20 rows to data/seed_requests.csv
+   ```
+
+5. Start the API at `http://localhost:8000`:
+
+   ```bash
+   uvicorn app.main:app --reload
+   ```
+
+6. In a second terminal, check health and list requests:
+
+   ```bash
+   curl http://localhost:8000/health      # {"status":"ok"}
+   curl http://localhost:8000/requests
+   ```
+
+   Interactive API docs are at `http://localhost:8000/docs`. Stop the server
+   with `Ctrl+C`. SQLite data is stored at `data/demo.db` by default; override
+   with `DB_PATH=/path/to/file.db`.
+
+#### Docker
+
+Requires Docker Engine and Docker Compose v2.
+
+1. Build and start the API in the background:
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+2. Check health and follow logs:
+
+   ```bash
+   curl http://localhost:8000/health
+   docker compose logs -f api
+   ```
+
+3. Stop the container:
+
+   ```bash
+   docker compose down              # add -v to also delete the demo-data volume
+   ```
+
+   The compose setup exposes port `8000`, sets `TZ=Africa/Johannesburg`, and
+   persists SQLite data in the `demo-data` volume at `/data/demo.db`.
 
 The 29-case triage cross-check lives in
 [`tests/data/triage_cases.csv`](tests/data/triage_cases.csv) and is explained in

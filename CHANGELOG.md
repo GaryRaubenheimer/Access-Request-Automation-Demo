@@ -12,6 +12,8 @@
   bands, renamed the scope section to Production targets, trimmed Evidence to
   three images (02, 06, 11), removed the Author heading and added an AI
   disclosure.
+- Added manual-install and Docker tutorials to the README QA harness section
+  (venv setup, tests, seed data, API run, Docker Compose health/logs/stop).
 - Redacted `docs/evidence/11-requests-row-revoked.png` to show generic
   `Demo Requester` details instead of personal name/email data.
 - Removed `docs/demo-video-plan.md` and `docs/demo-script.md` from the public
