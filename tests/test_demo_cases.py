@@ -61,3 +61,23 @@ def test_generated_cases_have_required_fields_and_agree():
     for case in demo_cases.generate_cases(seed=1):
         assert required <= set(case)
         assert _py(case["business_reason"]) == _pa(case["business_reason"])
+
+
+def test_unseeded_generation_requests_a_fresh_seed(monkeypatch):
+    calls = []
+
+    def fake_new_seed():
+        calls.append(True)
+        return 123456
+
+    monkeypatch.setattr(demo_cases, "_new_seed", fake_new_seed)
+    demo_cases.generate_cases()
+    demo_cases.generate_cases()
+    assert len(calls) == 2
+
+
+def test_main_prints_a_numeric_seed(monkeypatch, capsys):
+    monkeypatch.setattr(demo_cases, "_new_seed", lambda: 654321)
+    demo_cases.main([])
+    output = capsys.readouterr().out
+    assert "seed=654321" in output

@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import random
+import secrets
 from datetime import date, timedelta
 
 from app.triage import infer_impact_urgency, priority_matrix, route_owner
@@ -207,9 +208,14 @@ def _sample_distinct(items: list, count: int, rng: random.Random) -> list:
     return result[:count]
 
 
+def _new_seed() -> int:
+    """Return a fresh, printable seed for an unseeded demo run."""
+    return secrets.randbelow(900_000) + 100_000
+
+
 def generate_cases(count: int = 3, seed: int | None = None) -> list[dict]:
     """Build ``count`` random demo cases with trigger inputs and expectations."""
-    rng = random.Random(seed)
+    rng = random.Random(seed if seed is not None else _new_seed())
     pool = demo_safe_reasons()
     reasons = _pick(pool, count, rng)
     requesters = _sample_distinct(REQUESTERS, count, rng)
@@ -283,15 +289,21 @@ def main(argv: list[str] | None = None) -> None:
         description="Generate random Power Automate demo cases with expected triage."
     )
     parser.add_argument("--count", type=int, default=3, help="number of cases (default 3)")
-    parser.add_argument("--seed", type=int, default=None, help="random seed for reproducibility")
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="random seed for reproducibility (a fresh random seed is used by default)",
+    )
     args = parser.parse_args(argv)
 
-    cases = generate_cases(count=args.count, seed=args.seed)
+    seed = args.seed if args.seed is not None else _new_seed()
+    cases = generate_cases(count=args.count, seed=seed)
     banner = "=" * 72
 
     print(banner)
     print("Access Request - Power Automate demo cases")
-    print(f"generated {date.today().isoformat()}   seed={args.seed}   count={len(cases)}")
+    print(f"generated {date.today().isoformat()}   seed={seed}   count={len(cases)}")
     print(banner)
     for index, case in enumerate(cases, 1):
         print()
